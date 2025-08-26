@@ -1,0 +1,66 @@
+Java Commenting Guide
+Motivation
+In Java, comments are ignored by the compiler meaning that comments are not intended for the behavior of a program. Instead, comments are intended to be a helpful explanation of what your code does and how to use it. Writing good comments is intended to help clients of your code.
+Comment Formatting
+There are three main commenting styles:
+java// Comment
+// Style
+// #1
+
+/* Comment
+   Style
+   #2 */
+
+/**
+ * Comment
+ * Style
+ * #3
+ */
+ 
+In this course, we welcome you to use your personal commenting style! Make sure to keep your commenting style reasonable and consistent throughout your code.
+Header Comments
+java// Fish Bear 
+// 01/20/2022
+// CSE 123
+// TA: Corn Bear
+Class Comments
+Class comments are comments that describe a class as a whole. The purpose of a class comment is to give a client an understanding of what a class accomplishes at a high level. As such, class comments should be present in all classes and should describe all relevant functionality.
+java// Kasey Champion
+// 02/31/1989
+// CSE 123
+// TA: Brett Wortzman
+// This class is a budgeter. It takes in monthly or daily expenses and income. It then draws conclusions
+public class Budgeter {
+    // CODE HERE
+}
+Method Comments
+Method comments describe what a method accomplishes, the inputs, and the output. One helpful acronym is BERP:
+
+Behavior - What the method does.
+Exceptions - Documenting any errors.
+Returns - What the returned value is.
+Parameters - What the parameters are.
+
+Implementation Details
+Avoid documenting implementation details in client-facing comments (loops, fields, structures).
+Exception: private methods can include implementation details.
+Comment Examples
+Complete Example:
+java// This method calculates net profit or loss based on monthly income and daily spending.
+// Parameters:
+//   - income: the user's income this month
+//   - spending: the amount spent each day
+// Returns:
+//   - int: net profit or loss.
+// Exceptions:
+//   - income < 0: throws IllegalArgumentException.
+public static int calculateNetExpenses(int income, int spending) {
+    if (income < 0) {
+        throw new IllegalArgumentException("Income can't be negative!");
+    }
+    return income - (spending * DAYS_IN_MONTH);
+}
+Inline Comment Example:
+javapublic static int calculateNetExpenses(int income, int spending){
+    return income - spending; // This is an inline comment!!!
+}
